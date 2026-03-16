@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Você ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff7aa2,#ff4d6d);
+min-height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+padding:40px 20px;
+color:white;
+overflow-x:hidden;
+}
+
+.container{
+max-width:900px;
+width:100%;
+text-align:center;
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:80px;
+margin-bottom:10px;
+animation: glow 3s infinite alternate;
+}
+
+@keyframes glow{
+0%{color:#fff; text-shadow:0 0 10px #fff;}
+50%{color:#ffd1dc; text-shadow:0 0 20px #ff4d6d;}
+100%{color:#fff; text-shadow:0 0 10px #fff;}
+}
+
+.timer-box{
+margin:20px auto 50px;
+padding:20px 30px;
+background:rgba(255,255,255,0.15);
+border-radius:20px;
+backdrop-filter:blur(10px);
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+#timer{
+font-size:22px;
+font-weight:600;
+}
+
+.cards{
+display:flex;
+justify-content:center;
+}
+
+.envelope{
+background:#fff;
+color:#ff4d6d;
+padding:40px;
+border-radius:20px;
+cursor:pointer;
+transition:0.4s;
+font-weight:600;
+position:relative;
+box-shadow:0 10px 20px rgba(0,0,0,0.3);
+max-width:600px;
+}
+
+.envelope:hover{
+transform:scale(1.05);
+}
+
+.envelope::before{
+content:"💌";
+font-size:50px;
+display:block;
+margin-bottom:10px;
+}
+
+.letter{
+display:none;
+margin-top:20px;
+font-size:16px;
+line-height:1.8;
+color:#444;
+text-align:left;
+}
+
+.final{
+margin-top:80px;
+font-size:40px;
+font-weight:700;
+}
+
+.big-heart{
+font-size:120px;
+margin-top:10px;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:float 12s linear infinite;
+opacity:0.7;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-110vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Para Você 💖</h1>
+
+<div class="timer-box">
+<div>Eu te amo há:</div>
+<div id="timer"></div>
+</div>
+
+<div class="cards">
+
+<div class="envelope" onclick="openLetter(this)">
+Abrir carta
+
+<div class="letter">
+
+Então… talvez você nunca tenha recebido um site feito especialmente para você.<br><br>
+
+Mas eu quis fazer algo diferente, algo que ficasse guardado para sempre.<br><br>
+
+Eu só quero que você nunca se esqueça de uma coisa:<br>
+<b>eu te amo muito.</b><br><br>
+
+Desde que você apareceu na minha vida, tudo mudou.<br>
+Meus pensamentos sempre acabam voltando para você.<br>
+Quando eu acordo, quando estou fazendo qualquer coisa…<br>
+e até quando estou tentando dormir, você aparece nos meus pensamentos.<br><br>
+
+Eu sei que a gente ainda não se encontrou pessoalmente,<br>
+mas estou fazendo de tudo para que esse dia chegue logo.<br><br>
+
+Porque a verdade é que o que eu sinto por você é algo enorme,<br>
+algo que cresce um pouco mais todos os dias.<br><br>
+
+Meu amor por você parece não ter limite.<br>
+É como se fosse infinito.<br><br>
+
+Então sempre que você sentir saudade de mim,<br>
+ou estiver triste, ou precisar de um sorriso…<br><br>
+
+volte aqui nesse site.<br><br>
+
+E lembre-se que em algum lugar do mundo existe alguém<br>
+que pensa em você, se importa com você<br>
+e que <b>te ama de corpo e alma.</b> ❤️
+
+</div>
+</div>
+
+</div>
+
+<div class="final">
+EU TE AMO PARA SEMPRE!!
+<div class="big-heart">❤️</div>
+</div>
+
+</div>
+
+<script>
+
+const startDate = new Date("2026-03-15T07:32:00");
+
+function updateTimer(){
+
+const now = new Date();
+const diff = now - startDate;
+
+const days = Math.floor(diff/(1000*60*60*24));
+const hours = Math.floor((diff/(1000*60*60))%24);
+const minutes = Math.floor((diff/(1000*60))%60);
+const seconds = Math.floor((diff/1000)%60);
+
+document.getElementById("timer").innerHTML =
+`${days} dias, ${hours} horas, ${minutes} minutos e ${seconds} segundos ❤️`;
+
+}
+
+setInterval(updateTimer,1000);
+updateTimer();
+
+function openLetter(el){
+
+const letter = el.querySelector(".letter");
+
+if(letter.style.display==="block"){
+letter.style.display="none";
+}else{
+letter.style.display="block";
+}
+
+}
+
+function createHeart(){
+
+const heart=document.createElement("div");
+heart.classList.add("heart");
+
+heart.innerHTML=Math.random()>0.5?"❤️":"🤍";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+10)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove()},12000);
+
+}
+
+setInterval(createHeart,800);
+
+</script>
+
+</body>
+</html>
